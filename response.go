@@ -37,6 +37,9 @@ func Respond[T any](w http.ResponseWriter, data *T, status string) {
 }
 
 func RespondPage[T any](w http.ResponseWriter, data []T, p *Pagination, status string) {
+	if data == nil {
+		data = make([]T, 0) // use empy array instead of null
+	}
 	r := apiResponse{
 		Status:     status,
 		Data:       data,
